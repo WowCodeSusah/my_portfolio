@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Your Name | Portfolio",
-  description: "Web apps, mobile apps and AI projects.",
+  description: "Web, AI and game projects.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

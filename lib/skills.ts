@@ -10,25 +10,32 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: "Frontend",
+    name: "Web",
     color: "#3291ff",
     tint: "#3291ff1f",
     on: "#000000",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    skills: ["HTML", "CSS", "React", "Flutter", "FastAPI", "PostgreSQL", "Firebase"],
   },
   {
-    name: "Backend",
+    name: "Game",
+    color: "#f81ce5",
+    tint: "#f81ce51f",
+    on: "#000000",
+    skills: ["Unity", "PlayCanvas"],
+  },
+  {
+    name: "AI",
     color: "#50e3c2",
     tint: "#50e3c21f",
     on: "#000000",
-    skills: ["Python", "FastAPI"],
+    skills: ["Keras", "TensorFlow", "PyTorch", "MediaPipe", "Pandas", "Matplotlib", "scikit-learn"],
   },
   {
-    name: "Data",
+    name: "Languages",
     color: "#f5a623",
     tint: "#f5a6231f",
     on: "#000000",
-    skills: ["PostgreSQL", "Firebase"],
+    skills: ["Python", "JavaScript", "TypeScript", "Java"],
   },
 ];
 

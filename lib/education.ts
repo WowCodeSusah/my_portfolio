@@ -30,7 +30,7 @@ export const education: Study[] = [
     start: "2025",
     end: "2026",
     grade: "3.60",
-    highlights: ["[What you completed or built, in one line.]"],
+    highlights: ["[What you completed or built, in one line.] "],
     coursework: ["IOS Development", "Game Design and Development", "Software Engineering", "DevOps Workflow"],
   },
 ];

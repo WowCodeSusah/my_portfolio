@@ -20,7 +20,7 @@ export const experience: Job[] = [
       "Taught kids of ages 6 to 10, regarding many different languanges including but not limited to Python, C++, and Javascript.",
       "Teaching in 3 different schools with a multitude of different cultures, adapting well to each culture.",
     ],
-    tech: ["C++", "Python", "Javascript"],
+    tech: ["C++", "Python", "JavaScript"],
   },
   {
     role: "Web Developer Intern",
@@ -32,7 +32,7 @@ export const experience: Job[] = [
       "Developed a fully functional frontend website with PHP, Javascript, and CSS.",
       "Designed the frontend UI/UX elements based on features that was requested by the client.",
     ],
-    tech: ["PHP", "Javascript", "CSS"],
+    tech: ["PHP", "JavaScript", "CSS"],
   },
   {
     role: "Student Mentor",

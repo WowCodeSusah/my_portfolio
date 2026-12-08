@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import ArchitectureDiagram from "@/components/ui/architecture-diagram";
 import MiniBrowser from "@/components/ui/mini-browser";
+import TruckProgress from "@/components/ui/truck-progress";
 import { PANEL_CLASS } from "@/lib/panel";
 import type { CaseStudy } from "@/lib/case-studies";
 
@@ -14,6 +15,7 @@ type Chapter = {
   id: string;
   label: string;
   steps: number; // how many scroll steps the chapter lasts
+  bare?: boolean; // no panel or heading: the content is the slide
   // sub = which step of the chapter (null in the plain layout); near = close enough to start loading heavy things
   render: (sub: number | null, near: boolean) => ReactNode;
 };
@@ -28,15 +30,24 @@ export default function Story({
   study,
   panel,
   accent,
+  variant,
+  intro,
+  introPlain,
+  footer,
 }: {
   study: CaseStudy;
   panel: CSSProperties;
   accent: string;
+  variant?: "truck"; // swaps the thin progress bar for a truck on a road
+  intro?: ReactNode; // the title block; becomes the first slide, followed by an "At a glance" slide
+  introPlain?: ReactNode; // the same title for the stacked layout, without the shared-element name
+  footer?: ReactNode; // the way out of the page: pinned to the bottom of the frame
 }) {
+  const truck = variant === "truck";
   const a = study.architecture;
   const order = [a.front.name, a.api.name, a.data.name, a.auth.name];
 
-  const chapters: Chapter[] = [
+  const core: Chapter[] = [
     {
       id: "overview",
       label: "Overview",
@@ -55,7 +66,7 @@ export default function Story({
       steps: 1,
       render: (_sub, near) => (
         <div>
-          <MiniBrowser url={study.liveUrl} load={near} />
+          <MiniBrowser url={study.liveUrl} load={near} tight={truck} />
           {study.liveUrl && (
             <div className="mt-6 text-center">
               <a
@@ -148,6 +159,28 @@ export default function Story({
     },
   ];
 
+  const head: Chapter[] = intro
+    ? [
+        { id: "intro", label: "Intro", steps: 1, bare: true, render: (sub) => (sub === null ? introPlain : intro) },
+        {
+          id: "glance",
+          label: "At a glance",
+          steps: 1,
+          render: () => (
+            <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {study.facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-sm text-[var(--faint)]">{f.label}</dt>
+                  <dd className="mt-1 text-lg font-medium">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ),
+        },
+      ]
+    : [];
+  const chapters = [...head, ...core];
+
   // One entry per scroll step: which chapter it belongs to, and which step within it
   const stepMap = chapters.flatMap((c, ci) => Array.from({ length: c.steps }, (_, sub) => ({ ci, sub })));
   const firstStep = chapters.map((_, ci) => stepMap.findIndex((s) => s.ci === ci));
@@ -167,6 +200,7 @@ export default function Story({
       const r = el.getBoundingClientRect();
       const span = el.offsetHeight - window.innerHeight;
       const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      el.style.setProperty("--sp", p.toFixed(4));
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
       // The bar only shows once the scrolling has begun
       if (barBox.current) barBox.current.style.opacity = p > 0.01 ? "1" : "0";
@@ -200,11 +234,11 @@ export default function Story({
       {/* Pinned, scroll-driven version */}
       <div
         ref={wrap}
-        className="relative mt-20 hidden md:motion-safe:block"
-        style={{ height: `calc(${total * STEP_VH}vh + 100vh)` }}
+        className={`relative ${intro ? "md:motion-safe:-mt-24 md:motion-safe:-mb-24" : "mt-20"} hidden md:motion-safe:block`}
+        style={{ height: `calc(${total * STEP_VH}vh + 100vh)`, "--sp": 0 } as CSSProperties}
       >
-        <div className="sticky top-0 flex h-screen items-center gap-10">
-          <nav aria-label="Story chapters" className="hidden w-44 shrink-0 lg:block">
+        <div className={`sticky top-0 flex h-screen items-center gap-10 ${truck ? "pt-8 pb-44" : ""}`}>
+          <nav aria-label="Story chapters" className={`hidden w-44 shrink-0 ${truck ? "" : "lg:block"}`}>
             <ul>
               {chapters.map((c, i) => {
                 const on = i === ci;
@@ -231,7 +265,7 @@ export default function Story({
             <div
               ref={barBox}
               aria-hidden
-              className="h-1 overflow-hidden rounded-full bg-[var(--line)] transition-opacity duration-500 motion-reduce:transition-none"
+              className={`h-1 overflow-hidden rounded-full bg-[var(--line)] transition-opacity duration-500 motion-reduce:transition-none ${truck ? "hidden" : ""}`}
               style={{ opacity: 0 }}
             >
               <div
@@ -241,7 +275,7 @@ export default function Story({
               />
             </div>
 
-            <div className="relative" style={{ height: "calc(100vh - 9rem)" }}>
+            <div className="relative" style={{ height: truck ? "calc(100vh - 13rem)" : "calc(100vh - 9rem)" }}>
               {chapters.map((c, i) => {
                 const state = i === ci ? "active" : i < ci ? "before" : "after";
                 const thisSub = i === ci ? sub : i < ci ? c.steps - 1 : 0;
@@ -256,28 +290,53 @@ export default function Story({
                         : `pointer-events-none opacity-0 ${state === "before" ? "-translate-x-24" : "translate-x-24"}`
                     }`}
                   >
-                    <div className={`${PANEL_CLASS} max-h-full w-full overflow-y-auto`} style={panel}>
-                      <h2 className={`${h2} mb-6`}>{c.label}</h2>
-                      {c.render(thisSub, ci >= i - 1)}
-                    </div>
+                    {c.bare ? (
+                      c.render(thisSub, ci >= i - 1)
+                    ) : (
+                      <div className={`${PANEL_CLASS} max-h-full w-full overflow-y-auto`} style={panel}>
+                        <h2 className={`${h2} mb-6`}>{c.label}</h2>
+                        {c.render(thisSub, ci >= i - 1)}
+                      </div>
+                    )}
                   </div>
                 );
               })}
             </div>
           </div>
+          {truck && (
+            <TruckProgress
+              stops={firstStep.map((s) => s / total)}
+              labels={chapters.map((c) => c.label)}
+              active={ci}
+              accent={accent}
+              onJump={(i) => jumpTo(firstStep[i])}
+            />
+          )}
+          {truck && footer && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-9 flex justify-start">
+              <div className="pointer-events-auto">{footer}</div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Plain stacked version for small screens and reduced motion */}
       <div className="block md:motion-safe:hidden">
-        {chapters.map((c) => (
-          <section key={c.id} aria-label={c.label} className="mt-20">
-            <h2 className={h2}>{c.label}</h2>
-            <div className={`mt-8 ${PANEL_CLASS}`} style={panel}>
+        {chapters.map((c) =>
+          c.bare ? (
+            <section key={c.id} aria-label={c.label}>
               {c.render(null, true)}
-            </div>
-          </section>
-        ))}
+            </section>
+          ) : (
+            <section key={c.id} aria-label={c.label} className="mt-20">
+              <h2 className={h2}>{c.label}</h2>
+              <div className={`mt-8 ${PANEL_CLASS}`} style={panel}>
+                {c.render(null, true)}
+              </div>
+            </section>
+          ),
+        )}
+        {footer && <div className="mt-20 border-t border-[var(--line)] pt-8 text-lg">{footer}</div>}
       </div>
     </>
   );

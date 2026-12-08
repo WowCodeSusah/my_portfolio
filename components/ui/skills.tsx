@@ -41,8 +41,8 @@ function Group({
   const [ref, shown] = useReveal<HTMLDivElement>();
   return (
     <div ref={ref}>
-      <h3 className="text-lg font-semibold">{group.name}</h3>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <h3 className="text-sm font-semibold">{group.name}</h3>
+      <ul className="mt-2 flex flex-wrap gap-1.5">
         {group.skills.map((s, i) => {
           const on = selected === s;
           return (
@@ -51,13 +51,13 @@ function Group({
               className={`transition duration-500 motion-reduce:transition-none ${
                 shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
               }`}
-              style={{ transitionDelay: shown ? `${i * 80}ms` : "0ms" }}
+              style={{ transitionDelay: shown ? `${i * 40}ms` : "0ms" }}
             >
               <button
                 type="button"
                 aria-pressed={on}
                 onClick={() => onSelect(s)}
-                className="rounded-full border-2 px-4 py-2 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                className="rounded-full border-[1.5px] px-2.5 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                 style={{
                   borderColor: group.color,
                   backgroundColor: on ? group.color : "transparent",
@@ -109,14 +109,14 @@ export default function Skills({
 
   return (
     <section aria-label="Skills">
-      <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
-      <div className="mt-6 grid gap-8">
+      <h2 className="text-lg font-semibold tracking-tight">Skills</h2>
+      <div className="mt-4 grid gap-5">
         {skillGroups.map((g) => (
           <Group key={g.name} group={g} selected={selected} onSelect={onSelect} />
         ))}
       </div>
 
-      <p className="mt-8 text-base" aria-live="polite">
+      <p className="mt-5 text-sm" aria-live="polite">
         {!selected && (
           <span className="text-[var(--faint)]">Select a skill to see where I&apos;ve used it.</span>
         )}

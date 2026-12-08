@@ -103,7 +103,7 @@ export default function SkillsDrawer({
         onPointerLeave={mouseOut}
         onFocus={openNow}
         onBlur={onBlur}
-        className={`max-h-[calc(100vh-6rem)] w-64 max-w-[calc(100vw-4rem)] overflow-y-auto rounded-2xl border border-[var(--line)] bg-black/85 p-5 backdrop-blur transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`max-h-[calc(100vh-4rem)] w-96 max-w-[calc(100vw-4rem)] overflow-y-auto rounded-2xl border border-[var(--line)] bg-black/85 p-4 backdrop-blur transition-transform duration-300 ease-out motion-reduce:transition-none ${
           open ? "pointer-events-auto" : "pointer-events-none"
         }`}
         style={{ transform: open ? "none" : "translateX(calc(-100% - 4rem))" }}

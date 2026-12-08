@@ -9,7 +9,7 @@ export const about = {
   // Leave it empty to show your initials instead.
   photo: "/Michael_Bengawan_4x6.jpg",
   // Put your resume in /public/resume.pdf. Set to "" to hide the button.
-  resume: "/Michael_Bengawan_Indonesia.pdf",
+  resume: "/Michael_Bengawan_CV.pdf",
   links: [
     { label: "michaelbengawan1@gmail.com", href: "mailto:michaelbengawan1@gmail.com" },
     { label: "GitHub", href: "https://github.com/WowCodeSusah" },

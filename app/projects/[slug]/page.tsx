@@ -35,27 +35,30 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const cat = categories[project.category];
   const panel = panelStyle(project.category);
 
-  return (
-    <div>
-      <PulseLink href="/" className={back}>
-        &larr; Back to portfolio
-      </PulseLink>
-
-      {/* The opening: the first scroll shrinks the title away and brings the facts up */}
-      <HeroScroll
-        header={
+  const truck = slug === "moringa";
+  const backLink = (
+    <PulseLink href="/" className={back}>
+      &larr; Back to portfolio
+    </PulseLink>
+  );
+  // The shared-element title name may only be mounted once, so the layout that is hidden gets an unnamed copy
+  const makeHeader = (named: boolean) => (
       <ViewTransition enter="in-l0" exit="out-left">
-        <header className="mt-8 max-w-3xl">
-          <p className="flex items-center gap-2 text-sm font-medium">
+        <header className={truck ? "mx-auto max-w-3xl text-center" : "mt-8 max-w-3xl"}>
+          <p className={`flex items-center gap-2 text-sm font-medium ${truck ? "justify-center" : ""}`}>
             <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
             {project.category}
           </p>
-          <ViewTransition name={`project-title-${project.slug}`}>
+          {named ? (
+            <ViewTransition name={`project-title-${project.slug}`}>
+              <h1 className="mt-4 text-5xl font-semibold tracking-tighter sm:text-7xl">{project.title}</h1>
+            </ViewTransition>
+          ) : (
             <h1 className="mt-4 text-5xl font-semibold tracking-tighter sm:text-7xl">{project.title}</h1>
-          </ViewTransition>
+          )}
           <p className="mt-5 text-xl text-[var(--muted)] sm:text-2xl">{project.pitch}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-2">
+          <ul className={`mt-6 flex flex-wrap gap-2 ${truck ? "justify-center" : ""}`}>
             {project.stack.map((s) => {
               const t = skillTheme(s);
               return (
@@ -82,8 +85,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
         </header>
       </ViewTransition>
-        }
-        facts={
+  );
+  const facts = (
       <ViewTransition enter="in-r1" exit="out-right">
         <section aria-label="At a glance" className={`mt-14 ${PANEL_CLASS}`} style={panel}>
           <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -96,17 +99,29 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </dl>
         </section>
       </ViewTransition>
-        }
-      />
+  );
 
-      {/* The rest of the case study scrolls as a pinned, scroll-driven story */}
-      <Story study={study} panel={panel} accent={cat.color} />
-
-      <footer className="mt-20 flex flex-wrap gap-x-8 gap-y-2 border-t border-[var(--line)] pt-8 text-lg">
+  return (
+    <div>
+      {!truck && (
         <PulseLink href="/" className={back}>
           &larr; Back to portfolio
         </PulseLink>
-      </footer>
+      )}
+
+      {/* The opening: the first scroll shrinks the title away and brings the facts up */}
+      {truck ? null : <HeroScroll header={makeHeader(true)} facts={facts} />}
+
+      {/* The rest of the case study scrolls as a pinned, scroll-driven story */}
+      <Story study={study} panel={panel} accent={cat.color} variant={truck ? "truck" : undefined} intro={truck ? makeHeader(true) : undefined} introPlain={truck ? makeHeader(false) : undefined} footer={truck ? backLink : undefined} />
+
+      {!truck && (
+        <footer className="mt-20 flex flex-wrap gap-x-8 gap-y-2 border-t border-[var(--line)] pt-8 text-lg">
+          <PulseLink href="/" className={back}>
+            &larr; Back to portfolio
+          </PulseLink>
+        </footer>
+      )}
     </div>
   );
 }

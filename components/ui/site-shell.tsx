@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Backdrop from "@/components/ui/backdrop";
 import SkillWall from "@/components/ui/skill-wall";
 import SkillsDrawer from "@/components/ui/skills-drawer";
@@ -30,6 +31,8 @@ export function useSite() {
  * Only the page content passed in as children changes (and animates) on navigation.
  */
 export default function SiteShell({ children }: { children: ReactNode }) {
+  // The Moringa case study is a pinned story, so its dots stay put while you scroll
+  const stillDots = usePathname().startsWith("/projects/moringa");
   const [filter, setFilter] = useState<Filter>("All");
   const [skill, setSkill] = useState<string | null>(null);
 
@@ -49,7 +52,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
 
   return (
     <SiteContext.Provider value={{ filter, setFilter, skill, setSkill, pickSkill }}>
-      <Backdrop accent={accent} />
+      <Backdrop accent={accent} still={stillDots} />
       <SkillWall side="left" selected={skill} onPick={pickSkill} />
       <SkillWall side="right" selected={skill} onPick={pickSkill} />
       <SkillsDrawer selected={skill} onSelect={pickSkill} />

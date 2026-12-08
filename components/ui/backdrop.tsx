@@ -29,14 +29,21 @@ const rgb = (hex: string): [number, number, number] => {
 export default function Backdrop({
   accent,
   reserveMargins = true,
+  still = false,
 }: {
   accent: string | null;
   reserveMargins?: boolean; // fade out before the side margins used by the skill wall
+  still?: boolean; // keep the dots fixed instead of drifting with the page scroll (they ease to rest)
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const accentRef = useRef(accent);
   const wake = useRef<() => void>(() => {});
   const marginsRef = useRef(reserveMargins);
+  const stillRef = useRef(still);
+
+  useEffect(() => {
+    stillRef.current = still;
+  }, [still]);
 
   useEffect(() => {
     accentRef.current = accent;
@@ -52,6 +59,7 @@ export default function Backdrop({
     const mouse = { x: 0, y: 0, px: 0, py: 0, level: 0, target: 0 };
     const col: number[] = [...rgb(DEFAULT_ACCENT)];
     let mix = 0;
+    let drift = 0; // vertical dot offset; eases to rest while the dots are asked to hold still
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -90,7 +98,9 @@ export default function Backdrop({
       }
 
       // Dot grid. Dots drift slightly as the page scrolls and shimmer in a slow diagonal wave.
-      const oy = reduce ? 0 : -((window.scrollY * 0.25) % SPACING);
+      const target = reduce || stillRef.current ? 0 : -((window.scrollY * 0.25) % SPACING);
+      drift = stillRef.current ? drift + (target - drift) * 0.12 : target;
+      const oy = drift;
       const cols = Math.ceil(w / SPACING) + 1;
       const rows = Math.ceil(h / SPACING) + 2;
       const buckets: number[][] = [[], [], [], []];

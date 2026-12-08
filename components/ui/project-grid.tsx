@@ -88,6 +88,19 @@ export default function ProjectGrid({
                   ? `0 0 0 2px ${c.color}, 0 0 28px ${c.color}33`
                   : "0 0 0 0 transparent, 0 0 0 0 transparent" }}
             >
+              {p.image && (
+                <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[calc(1rem-1px)] border-b border-[var(--line)] bg-[#0a0a0a]">
+                  {/* A plain img so animated GIFs keep playing */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.image}
+                    alt={`${p.title} preview`}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+              )}
               <div className="flex items-center gap-2 text-sm font-medium">
                 <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: c.color }} />
                 {p.category}

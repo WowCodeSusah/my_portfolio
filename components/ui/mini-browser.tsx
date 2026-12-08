@@ -11,7 +11,7 @@ const H = 800;
  * Some sites refuse to be shown inside another page; if yours does, the window stays blank and
  * the "Open the live site" link next to it still works.
  */
-export default function MiniBrowser({ url, load }: { url?: string; load: boolean }) {
+export default function MiniBrowser({ url, load, tight }: { url?: string; load: boolean; tight?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const [live, setLive] = useState(false);
@@ -30,8 +30,10 @@ export default function MiniBrowser({ url, load }: { url?: string; load: boolean
   return (
     <div
       className="group mx-auto w-full overflow-hidden rounded-xl border border-[var(--line)] bg-black"
-      // Keep the window short enough to fit the screen next to the heading
-      style={{ maxWidth: "min(100%, calc((100vh - 19rem) * 1.6))" }}
+      // Keep the window short enough to fit the screen next to the heading. The window is 5:8 (plus its
+      // title bar), so the width is worked out from the height left over after the panel's padding,
+      // heading and the link below it; the 18rem floor stops it vanishing on very short screens.
+      style={{ maxWidth: `min(100%, max(18rem, calc((100vh - ${tight ? 27.5 : 19}rem) * 1.6)))` }}
       onMouseLeave={() => setLive(false)}
     >
       <div className="flex items-center gap-3 border-b border-[var(--line)] px-4 py-2.5">
