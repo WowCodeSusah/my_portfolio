@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return { title: project ? `${project.title} case study | Your Name` : "Case study" };
+  return { title: project ? `${project.title} | Michael's Portfolio` : "Michael's Portfolio" };
 }
 
 const back =
@@ -35,7 +35,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const cat = categories[project.category];
   const panel = panelStyle(project.category);
 
-  const truck = slug === "moringa";
+  const truck = study.layout !== "standard";
   const backLink = (
     <PulseLink href="/" className={back}>
       &larr; Back to portfolio

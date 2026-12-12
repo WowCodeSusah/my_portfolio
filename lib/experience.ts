@@ -1,4 +1,5 @@
 export type Job = {
+  image?: string; // path in /public, square works best; leave out to show the placeholder
   role: string;
   company: string;
   type?: string; // e.g. "Full-time", "Internship", "Contract"
@@ -17,10 +18,11 @@ export const experience: Job[] = [
     start: "Jan 2026",
     end: "Jul 2026",
     highlights: [
-      "Taught kids of ages 6 to 10, regarding many different languanges including but not limited to Python, C++, and Javascript.",
+      "Taught kids of ages 6 to 10, regarding many different languages including but not limited to Python, C++, and Javascript.",
       "Teaching in 3 different schools with a multitude of different cultures, adapting well to each culture.",
     ],
     tech: ["C++", "Python", "JavaScript"],
+    image: "/digimaker.jfif"
   },
   {
     role: "Web Developer Intern",
@@ -30,9 +32,10 @@ export const experience: Job[] = [
     end: "Jul 2025",
     highlights: [
       "Developed a fully functional frontend website with PHP, Javascript, and CSS.",
-      "Designed the frontend UI/UX elements based on features that was requested by the client.",
+      "Designed the frontend UI/UX elements based on features that were requested by the client.",
     ],
     tech: ["PHP", "JavaScript", "CSS"],
+    image: "/rohto.jfif"
   },
   {
     role: "Student Mentor",
@@ -45,6 +48,7 @@ export const experience: Job[] = [
       "Set up [a database or authentication] so that [what it made possible].",
     ],
     tech: ["Java", "Mathematics"],
+    image: "/binus.jfif"
   },
   {
     role: "Teacher Assistant",
@@ -57,6 +61,7 @@ export const experience: Job[] = [
       "Set up [a database or authentication] so that [what it made possible].",
     ],
     tech: ["OOP", "Basic IT", "Python"],
+    image: "/binus.jfif"
   },
 ];
 

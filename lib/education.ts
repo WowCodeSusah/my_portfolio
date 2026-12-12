@@ -1,4 +1,5 @@
 export type Study = {
+  image?: string; // path in /public, square works best; leave out to show the placeholder
   degree: string;
   school: string;
   location?: string;
@@ -19,10 +20,11 @@ export const education: Study[] = [
     end: "2026",
     grade: "3.80",
     highlights: [
-      "Final-year project: [title, and what you built or found].",
-      "[A scholarship, award, society or activity worth mentioning.]",
+      "Build many projects surrounding DS, AI, Web, and mobile applications",
+      "Proud to be a event coordinator for HIMTI (Himpunan Teknologi), Mentor, and Teaching Assistant",
     ],
     coursework: ["Data Science", "Artificial Intelligence", "Android Development", "Fullstack Development"],
+    image: "/binus.jfif"
   },
   {
     degree: "Information Technology",
@@ -30,7 +32,8 @@ export const education: Study[] = [
     start: "2025",
     end: "2026",
     grade: "3.60",
-    highlights: ["[What you completed or built, in one line.] "],
-    coursework: ["IOS Development", "Game Design and Development", "Software Engineering", "DevOps Workflow"],
+    highlights: ["Develop a full IOS application, finish a whole game development project with a team of 5 focusing on DevOps"],
+    coursework: ["iOS Development", "Game Design and Development", "Software Engineering", "DevOps Workflow"],
+    image: "/rmit.jfif"
   },
 ];

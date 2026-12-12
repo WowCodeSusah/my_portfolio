@@ -6,7 +6,7 @@ import Backdrop from "@/components/ui/backdrop";
 import SkillWall from "@/components/ui/skill-wall";
 import SkillsDrawer from "@/components/ui/skills-drawer";
 import type { Filter } from "@/components/ui/project-grid";
-import { categories, projects } from "@/lib/projects";
+import { categories, projectCategories, projects } from "@/lib/projects";
 import { skillTheme } from "@/lib/skills";
 
 type Site = {
@@ -42,7 +42,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     if (next) {
       // Make sure the linked projects are visible in the grid
       const matches = projects.filter((p) => p.stack.includes(next));
-      const anyVisible = matches.some((p) => filter === "All" || p.category === filter);
+      const anyVisible = matches.some((p) => filter === "All" || projectCategories(p).includes(filter));
       if (matches.length > 0 && !anyVisible) setFilter("All");
     }
   }

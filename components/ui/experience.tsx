@@ -38,16 +38,26 @@ export default function Experience({
               key={id}
               id={id}
               ref={flip(id)}
-              className={`grid scroll-mt-28 gap-3 rounded-2xl border bg-black p-5 transition duration-300 motion-reduce:transition-none sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-6 ${
+              className={`glow-card grid scroll-mt-28 gap-3 rounded-2xl border bg-black p-5 transition duration-300 motion-reduce:transition-none sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-6 ${
                 isHit ? "border-transparent" : "border-[var(--line)]"
               } ${dim ? "opacity-40" : "opacity-100"}`}
-              style={{ boxShadow: isHit
+              style={{ "--glow": "#50e3c2", boxShadow: isHit
                   ? `0 0 0 2px ${ring}, 0 0 28px ${ring}33`
-                  : "0 0 0 0 transparent, 0 0 0 0 transparent" }}
+                  : "0 0 0 0 transparent, 0 0 0 0 transparent" } as CSSProperties}
             >
-              <p className="text-[var(--faint)]">
-                {job.start} to {job.end}
-              </p>
+              <div>
+                {/* A plain img so animated GIFs keep playing */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={job.image ?? "/placeholder.svg"}
+                  alt={job.image ? job.company : ""}
+                  loading="lazy"
+                  className="mb-3 aspect-square w-40 rounded-xl border border-[var(--line)] object-cover"
+                />
+                <p className="text-[var(--faint)]">
+                  {job.start} to {job.end}
+                </p>
+              </div>
 
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight">{job.role}</h3>

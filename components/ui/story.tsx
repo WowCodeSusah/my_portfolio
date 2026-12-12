@@ -8,7 +8,7 @@ import { PANEL_CLASS } from "@/lib/panel";
 import type { CaseStudy } from "@/lib/case-studies";
 
 const STEP_VH = 60; // how much scrolling each step takes, as a share of the screen height
-const card = "rounded-2xl border border-[var(--line)] bg-black p-5 sm:p-6";
+const card = "glow-card rounded-2xl border border-[var(--line)] bg-black p-5 sm:p-6";
 const h2 = "text-3xl font-semibold tracking-tight";
 
 type Chapter = {
@@ -44,10 +44,10 @@ export default function Story({
   footer?: ReactNode; // the way out of the page: pinned to the bottom of the frame
 }) {
   const truck = variant === "truck";
-  const a = study.architecture;
-  const order = [a.front.name, a.api.name, a.data.name, a.auth.name];
+  const parts = study.architecture ?? [];
+  const decisions = study.decisions ?? [];
 
-  const core: Chapter[] = [
+  const maybeCore: Array<Chapter | false | 0 | "" | undefined> = [
     {
       id: "overview",
       label: "Overview",
@@ -60,7 +60,7 @@ export default function Story({
         </div>
       ),
     },
-    {
+    study.liveUrl && {
       id: "live",
       label: "See it live",
       steps: 1,
@@ -82,21 +82,24 @@ export default function Story({
         </div>
       ),
     },
-    {
+    parts.length > 0 && {
       id: "architecture",
       label: "How it fits together",
-      steps: order.length,
+      steps: parts.length,
       render: (sub) => (
-        <ArchitectureDiagram nodes={a} focusName={sub === null ? undefined : order[sub]} />
+        <ArchitectureDiagram nodes={parts} focusName={sub === null ? undefined : parts[sub]?.name} />
       ),
     },
-    {
+    decisions.length > 0 && {
       id: "decisions",
       label: "Decisions",
-      steps: study.decisions.length,
+      steps: decisions.length,
       render: (sub) => (
-        <ul className="grid gap-4 md:grid-cols-3">
-          {study.decisions.map((d, i) => {
+        <ul
+          className="grid gap-4 md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]"
+          style={{ "--n": Math.min(decisions.length, 3) } as CSSProperties}
+        >
+          {decisions.map((d, i) => {
             const on = sub === i;
             const dim = sub !== null && !on;
             return (
@@ -120,44 +123,32 @@ export default function Story({
         </ul>
       ),
     },
-    {
-      id: "stands",
-      label: "Where it stands",
+    study.built?.length && {
+      id: "built",
+      label: "What I built",
       steps: 1,
       render: () => (
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className={card}>
-            <h3 className="text-xl font-semibold tracking-tight">Built so far</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-[var(--muted)] marker:text-[var(--faint)]">
-              {study.built.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </div>
-          <div className={card}>
-            <h3 className="text-xl font-semibold tracking-tight">Still to do</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-[var(--muted)] marker:text-[var(--faint)]">
-              {study.next.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ul className="max-w-prose list-disc space-y-3 pl-5 text-lg marker:text-[var(--faint)]">
+          {study.built!.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
       ),
     },
-    {
+    study.lessons?.length && {
       id: "lessons",
       label: "What I learned",
       steps: 1,
       render: () => (
         <ul className="max-w-prose list-disc space-y-3 pl-5 text-lg marker:text-[var(--faint)]">
-          {study.lessons.map((l) => (
+          {study.lessons!.map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>
       ),
     },
   ];
+  const core = maybeCore.filter((c): c is Chapter => Boolean(c));
 
   const head: Chapter[] = intro
     ? [
@@ -293,7 +284,7 @@ export default function Story({
                     {c.bare ? (
                       c.render(thisSub, ci >= i - 1)
                     ) : (
-                      <div className={`${PANEL_CLASS} max-h-full w-full overflow-y-auto`} style={panel}>
+                      <div className={`${PANEL_CLASS} max-h-full w-full overflow-y-auto`} style={{ ...panel, "--glow": accent } as CSSProperties}>
                         <h2 className={`${h2} mb-6`}>{c.label}</h2>
                         {c.render(thisSub, ci >= i - 1)}
                       </div>
@@ -330,7 +321,7 @@ export default function Story({
           ) : (
             <section key={c.id} aria-label={c.label} className="mt-20">
               <h2 className={h2}>{c.label}</h2>
-              <div className={`mt-8 ${PANEL_CLASS}`} style={panel}>
+              <div className={`mt-8 ${PANEL_CLASS}`} style={{ ...panel, "--glow": accent } as CSSProperties}>
                 {c.render(null, true)}
               </div>
             </section>

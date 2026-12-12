@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, ViewTransition } from "react";
+import { useState, ViewTransition, type CSSProperties } from "react";
 import PulseLink from "@/components/ui/pulse-link";
-import { categories, projects, type Category, type Project } from "@/lib/projects";
+import { categories, learnMorePath, projectCategories, projectLinks, projects, type Category, type Project } from "@/lib/projects";
+import { skillTheme } from "@/lib/skills";
 import { useFlip } from "@/lib/use-flip";
 import { PANEL_CLASS, panelStyle } from "@/lib/panel";
 
@@ -27,10 +28,10 @@ export default function ProjectGrid({
   const [open, setOpen] = useState<string | null>(null);
 
   const used = (Object.keys(categories) as Category[]).filter((c) =>
-    projects.some((p) => p.category === c)
+    projects.some((p) => projectCategories(p).includes(c))
   );
   const filters: Filter[] = ["All", ...used];
-  const visible = projects.filter((p) => filter === "All" || p.category === filter);
+  const visible = projects.filter((p) => filter === "All" || projectCategories(p).includes(filter));
   const matches = (p: Project) => !!highlight && p.stack.includes(highlight);
   const anyHit = visible.some(matches);
   // Projects that use the picked skill move to the front
@@ -39,7 +40,7 @@ export default function ProjectGrid({
     : visible;
   const flip = useFlip(ordered.map((p) => p.slug).join(","));
   const count = (f: Filter) =>
-    f === "All" ? projects.length : projects.filter((p) => p.category === f).length;
+    f === "All" ? projects.length : projects.filter((p) => projectCategories(p).includes(f)).length;
 
   return (
     <div className={PANEL_CLASS} style={panelStyle(filter)}>
@@ -76,17 +77,19 @@ export default function ProjectGrid({
           const isOpen = open === p.slug;
           const isHit = matches(p);
           const dim = anyHit && !isHit;
+          const links = projectLinks(p);
+          const ring = highlight ? skillTheme(highlight).color : c.color;
           return (
             <ViewTransition key={p.slug} exit={EXIT[idx % 3]} enter={ENTER[idx % 3]}>
             <li
               id={`project-${p.slug}`}
               ref={flip(p.slug)}
-              className={`scroll-mt-28 self-start rounded-2xl border border-[var(--line)] bg-black p-6 transition duration-300 motion-reduce:transition-none ${
+              className={`glow-card scroll-mt-28 self-start rounded-2xl border border-[var(--line)] bg-black p-6 transition duration-300 motion-reduce:transition-none ${
                 dim ? "opacity-40" : "opacity-100"
               }`}
-              style={{ boxShadow: isHit
-                  ? `0 0 0 2px ${c.color}, 0 0 28px ${c.color}33`
-                  : "0 0 0 0 transparent, 0 0 0 0 transparent" }}
+              style={{ "--glow": c.color, boxShadow: isHit
+                  ? `0 0 0 2px ${ring}, 0 0 28px ${ring}33`
+                  : "0 0 0 0 transparent, 0 0 0 0 transparent" } as CSSProperties}
             >
               {p.image && (
                 <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-[calc(1rem-1px)] border-b border-[var(--line)] bg-[#0a0a0a]">
@@ -101,11 +104,19 @@ export default function ProjectGrid({
                   />
                 </div>
               )}
-              <div className="flex items-center gap-2 text-sm font-medium">
-                <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: c.color }} />
-                {p.category}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
+                {projectCategories(p).map((name) => (
+                  <span key={name} className="flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className="size-2.5 rounded-full"
+                      style={{ backgroundColor: categories[name].color }}
+                    />
+                    {name}
+                  </span>
+                ))}
               </div>
-              {p.caseStudy ? (
+              {learnMorePath(p) ? (
                 // Same name as the heading on the case study page, so the title glides between them
                 <ViewTransition name={`project-title-${p.slug}`}>
                   <h3 className="mt-3 text-2xl font-semibold tracking-tight">{p.title}</h3>
@@ -116,18 +127,21 @@ export default function ProjectGrid({
               <p className="mt-2 text-[var(--muted)]">{p.pitch}</p>
 
               <ul className="mt-4 flex flex-wrap gap-2">
-                {p.stack.map((s) => (
-                  <li
-                    key={s}
-                    className="rounded-full px-3 py-1 text-sm font-medium"
-                    style={{
-                      backgroundColor: s === highlight ? c.color : c.tint,
-                      color: s === highlight ? c.on : c.color,
-                    }}
-                  >
-                    {s}
-                  </li>
-                ))}
+                {p.stack.map((s) => {
+                  const t = skillTheme(s);
+                  return (
+                    <li
+                      key={s}
+                      className="rounded-full px-3 py-1 text-sm font-medium"
+                      style={{
+                        backgroundColor: s === highlight ? t.color : t.tint,
+                        color: s === highlight ? t.on : t.color,
+                      }}
+                    >
+                      {s}
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -141,13 +155,13 @@ export default function ProjectGrid({
               >
                 {isOpen ? "Hide details" : "Show details"}
               </button>
-              {p.caseStudy && (
+              {learnMorePath(p) && (
                 <PulseLink
-                  href={p.caseStudy}
+                  href={learnMorePath(p)!}
                   className="text-sm font-semibold underline decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   style={{ textDecorationColor: c.color }}
                 >
-                  Case study &rarr;
+                  Learn more &rarr;
                 </PulseLink>
               )}
               </div>
@@ -161,9 +175,9 @@ export default function ProjectGrid({
               >
                 <div className="overflow-hidden">
                   <p className="pt-4 text-[var(--muted)]">{p.details}</p>
-                  {p.links && p.links.length > 0 && (
+                  {links.length > 0 && (
                     <div className="flex gap-4 pt-3">
-                      {p.links.map((l) => (
+                      {links.map((l) => (
                         <a
                           key={l.href}
                           href={l.href}

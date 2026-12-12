@@ -149,3 +149,25 @@ body {
     animation: none !important;
   }
 }
+
+/* Card highlight: an overlay that fades in and out, so card size and layout never change */
+.glow-card {
+  position: relative;
+}
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--glow, #ededed);
+  border-radius: inherit;
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--glow, #ededed) 30%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--glow, #ededed) 10%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+.glow-card:hover::after,
+.glow-card:focus-within::after {
+  opacity: 1;
+}

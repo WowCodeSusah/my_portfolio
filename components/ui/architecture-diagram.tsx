@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { skillTheme } from "@/lib/skills";
-import type { CaseStudy, StackNode } from "@/lib/case-studies";
+import type { StackNode } from "@/lib/case-studies";
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -26,11 +26,11 @@ export default function ArchitectureDiagram({
   nodes,
   focusName,
 }: {
-  nodes: CaseStudy["architecture"];
+  nodes: StackNode[];
   focusName?: string; // when set, the diagram follows it (used by the scrolling story) instead of the pointer
 }) {
   const [hovered, setHovered] = useState<StackNode | null>(null);
-  const all = [nodes.front, nodes.api, nodes.data, nodes.auth];
+  const all = nodes;
   const active = focusName !== undefined ? (all.find((n) => n.name === focusName) ?? null) : hovered;
   const setActive = (n: StackNode) => {
     if (focusName === undefined) setHovered(n);
@@ -60,19 +60,30 @@ export default function ArchitectureDiagram({
     );
   };
 
+  const rows = Array.from({ length: Math.ceil(nodes.length / 3) }, (_, r) => nodes.slice(r * 3, r * 3 + 3));
   const accent = active ? skillTheme(active.name).color : undefined;
 
   return (
     <div>
-      {/* Arrows only appear on wider screens, where the parts sit side by side */}
-      <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center md:gap-4">
-        {node(nodes.front)}
-        <Arrow className="hidden -rotate-90 md:block" />
-        {node(nodes.api)}
-        <Arrow className="hidden -rotate-90 md:block" />
-        {node(nodes.data)}
-        <Arrow className="hidden md:col-start-1 md:block" />
-        {node(nodes.auth, "md:col-start-1")}
+      {/* Parts run left to right, three to a row. Arrows only appear on wider screens, where they sit side by side */}
+      <div className="grid gap-3">
+        {rows.map((row, r) => (
+          <div key={r} className="grid gap-3">
+            {r > 0 && (
+              <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4">
+                <Arrow />
+              </div>
+            )}
+            <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center md:gap-4">
+              {row.map((n, c) => (
+                <Fragment key={n.name}>
+                  {c > 0 && <Arrow className="hidden -rotate-90 md:block" />}
+                  {node(n)}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
       <p
