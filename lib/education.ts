@@ -17,11 +17,11 @@ export const education: Study[] = [
     school: "Binus International",
     location: "Jakarta",
     start: "2022",
-    end: "2026",
-    grade: "3.80",
+    end: "2025",
+    grade: "GPA 3.80",
     highlights: [
-      "Build many projects surrounding DS, AI, Web, and mobile applications",
-      "Proud to be a event coordinator for HIMTI (Himpunan Teknologi), Mentor, and Teaching Assistant",
+      "Built many projects surrounding DS, AI, Web, and mobile applications",
+      "Proud to be an event coordinator for HIMTI (Himpunan Teknologi), Mentor, and Teaching Assistant",
     ],
     coursework: ["Data Science", "Artificial Intelligence", "Android Development", "Fullstack Development"],
     image: "/binus.jfif"
@@ -31,8 +31,8 @@ export const education: Study[] = [
     school: "RMIT University",
     start: "2025",
     end: "2026",
-    grade: "3.60",
-    highlights: ["Develop a full IOS application, finish a whole game development project with a team of 5 focusing on DevOps"],
+    grade: "GPA 3.60",
+    highlights: ["Developed a full iOS application and finished a whole game development project with a team of 5 focusing on DevOps"],
     coursework: ["iOS Development", "Game Design and Development", "Software Engineering", "DevOps Workflow"],
     image: "/rmit.jfif"
   },

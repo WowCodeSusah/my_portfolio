@@ -18,7 +18,7 @@ export const experience: Job[] = [
     start: "Jan 2026",
     end: "Jul 2026",
     highlights: [
-      "Taught kids of ages 6 to 10, regarding many different languages including but not limited to Python, C++, and Javascript.",
+      "Taught kids aged 6 to 10 a range of programming languages, including Python, C++, and JavaScript.",
       "Teaching in 3 different schools with a multitude of different cultures, adapting well to each culture.",
     ],
     tech: ["C++", "Python", "JavaScript"],
@@ -44,8 +44,8 @@ export const experience: Job[] = [
     start: "Feb 2024",
     end: "Jun 2024",
     highlights: [
-      "Designed and built [an API or backend service] for [a client or purpose].",
-      "Set up [a database or authentication] so that [what it made possible].",
+      "Mentored students one-on-one in mathematics and Java programming.",
+      "Managed a tight mentoring schedule alongside my own commitments.",
     ],
     tech: ["Java", "Mathematics"],
     image: "/binus.jfif"
@@ -57,8 +57,8 @@ export const experience: Job[] = [
     start: "Sep 2023",
     end: "Oct 2023",
     highlights: [
-      "Designed and built [an API or backend service] for [a client or purpose].",
-      "Set up [a database or authentication] so that [what it made possible].",
+      "Worked with teaching staff to mentor 20+ university students in Python, C and CS concepts.",
+      "Guided students on their final project ideas and design.",
     ],
     tech: ["OOP", "Basic IT", "Python"],
     image: "/binus.jfif"

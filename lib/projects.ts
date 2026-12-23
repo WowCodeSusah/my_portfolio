@@ -35,13 +35,13 @@ export const projects: Project[] = [
       "I led the group that built it. Firebase handles user login and PostgreSQL stores the data. Functionality is still incomplete, so I use it to show my progress as a developer.",
     links: [
       // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
+      { label: "GitHub", href: "https://github.com/WowCodeSusah/new-test" },
     ],
   },
 
   // Templates: replace the text and stack, or delete the ones you don't need.
   {
-    slug: "ChefCHoice",
+    slug: "chefs-choice",
     image: "/ChefChoice.png",
     title: "Chef's Choice",
     pitch: "A website concept about a delivery system for clean food.",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     details: "Standard HTML website with video and picture display, as well as reactive menus using javascript.",
     links: [
       // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
+      { label: "GitHub", href: "https://github.com/WowCodeSusah/HCI--Final-Project" },
     ],
   },
   {
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     details: "Using CNN and VGG models to predict free throw shot rate from posture, data from over 232 videos with Flutter APK for frontend deployment.",
     links: [
       // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
+      { label: "GitHub", href: "https://github.com/WowCodeSusah/AI_FP_Model_Training" },
     ],
   },
   {
@@ -76,35 +76,27 @@ export const projects: Project[] = [
     details: "Data Analyst on football red cards effect in a game, using SVM and KNN algorithms.",
     links: [
       // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
+      { label: "GitHub", href: "https://github.com/WowCodeSusah/Final_DS" },
     ],
   },
   {
     slug: "SHOMeHow-3D",
     image: "/playcanvas.jfif",
     title: "SHOMeHow-3D",
-    pitch: "VR / AR Project to simulate learning environment in PlayCanvas with Photon",
+    pitch: "VR / AR Project to simulate learning environment in PlayCanvas with Photon.",
     category: "Games",
     alsoIn: ["Web"],
     stack: ["PlayCanvas", "TypeScript"],
     details: "Simulating a chemist learning environment with 3D models and a presentation screen as well as a quiz area completely in web.",
-    links: [
-      // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
-    ],
   },
   {
-    slug: "rouguelike",
+    slug: "roguelike",
     image: "/rouguelike.jfif",
     title: "Roguelike ML Agent",
     pitch: "Roguelike project with a reinforcement learning algorithm that handles UI roguelike elements as well as combat",
     category: "Games",
     stack: ["Python", "Unity", "PyTorch", "Keras"],
-    details: "Roguelike game made with unity using CNN models for enemies and players character using reinforcement learning.",
-    links: [
-      // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
-    ],
+    details: "Roguelike game made with Unity using CNN models for enemies and player characters using reinforcement learning.",
   },
   {
     slug: "binusmon",
@@ -113,10 +105,10 @@ export const projects: Project[] = [
     pitch: "A pokemon game with an interesting concept using JavaFX.",
     category: "Games",
     stack: ["Java"],
-    details: "Using JavaFX for UI aspects and animations, with stats and even type advantages with over 30 moves",
+    details: "Using JavaFX for UI aspects and animations, with stats and even type advantages with over 30 moves.",
     links: [
       // Replace with this project's repository
-      { label: "GitHub", href: "https://github.com/WowCodeSusah" },
+      { label: "GitHub", href: "https://github.com/WowCodeSusah/Binusmon" },
     ],
   },
 ];

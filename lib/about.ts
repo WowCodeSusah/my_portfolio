@@ -2,8 +2,8 @@
 export const about = {
   name: "Michael Bengawan",
   bio: [
-    "Hello, I'm Michael, a recent graduate from RMIT University and Binus International. Glad to have finished my degree with flying colors and have spent my time working at Rohto Lab, which taught me valuable skills in communication and critical thinking",
-    "I'm looking for any roles where I can work on unique and challenging problems with focus on anything interesting.",
+    "Hello, I'm Michael, a recent graduate from RMIT University and Binus International. Glad to have finished my degree with flying colors and have spent my time working at Rohto Lab, which taught me valuable skills in communication and critical thinking.",
+    "I'm looking for any roles where I can work on unique and challenging problems with a focus on anything interesting.",
   ],
   // Put a square photo in /public (for example /public/me.jpg) and set this to "/me.jpg".
   // Leave it empty to show your initials instead.

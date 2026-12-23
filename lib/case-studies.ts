@@ -33,7 +33,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "My role", value: "Team lead" },
       { label: "Team", value: "13 people" },
       { label: "Timeline", value: "Feb 2024 to Jun 2024" },
-      { label: "Status", value: "Completed" },
+      { label: "Status", value: "Prototype" },
     ],
     overview: [
       "The Moringa website is a concept production line website designed for both web and mobile. I led the group that built it. We mostly split the work equally amongst the team focusing on the frontend development.",
@@ -53,7 +53,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         name: "PostgreSQL",
         role: "Database",
-        note: "Stores the data for everything in the application. Like how much moringa are in shipment, production, and drying",
+        note: "Stores the data for everything in the application, such as how much moringa is in shipment, production, and drying.",
       },
       {
         name: "Firebase",
@@ -68,35 +68,35 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       {
         title: "PostgreSQL for storage",
-        body: "All of the application's data lives in PostgreSQL. Entered from production and ends with shipment.",
+        body: "All of the application's data lives in PostgreSQL. It is entered during production and tracked through to shipment.",
       },
       {
         title: "FastAPI for the back end",
-        body: "All api calls are using fastAPI this was mostly chosen due to ease of use and automatic documentation.",
+        body: "All API calls use FastAPI. It was mostly chosen for its ease of use and automatic documentation.",
       },
     ],
     built: [
       "User login through Firebase",
       "Data storage in PostgreSQL",
-      "Logging moringa progress/ production",
+      "Logging moringa progress and production",
       "Shipment confirmation and signing",
-      "React Native mobile application for shipment"
+      "React Native mobile application for shipments"
     ],
     lessons: [
       "I should have focused more heavily on the group's work than my own. There were many instances where the group wasn't working as required by the project plan so I needed to step in to tell them what to do which was ineffective.",
-      "A better structure for the work being done would have been better for example using scrum boards or any simple team planner would have been so much better",
+      "The work needed a better structure. For example, a scrum board or a simple team planner would have helped a lot.",
       "Lastly I should have trusted my team more instead of trying to do everything myself, having a team is the whole point, and I should have trusted them more."
     ],
   },
 
   // ---- Templates: facts in [brackets] are for you to fill in. Everything else is drawn from each project's card. ----
 
-  ChefCHoice: {
-    // Add liveUrl: "https://..." once the site is hosted. The live preview, button and card link all appear
+  "chefs-choice": {
+    liveUrl: "https://wowcodesusah.github.io/HCI--Final-Project/",
     facts: [
-      { label: "My role", value: "[Your role]" },
-      { label: "Team", value: "[Solo or team size]" },
-      { label: "Timeline", value: "[Start to end]" },
+      { label: "My role", value: "Team Lead" },
+      { label: "Team", value: "3 people" },
+      { label: "Timeline", value: "Aug 2022 to Jan 2023" },
       { label: "Status", value: "Concept" },
     ],
     overview: [
@@ -112,7 +112,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         name: "CSS",
         role: "Styling",
-        note: "The layout and look of the site, so the food imagery stays front and center.",
+        note: "The layout and look of the site, so the food imagery stays front and center. With some reactive design for mobile.",
       },
       {
         name: "JavaScript",
@@ -133,16 +133,16 @@ export const caseStudies: Record<string, CaseStudy> = {
     built: [
       "Video and picture display sections",
       "Reactive menus using JavaScript",
-      "A delivery system concept for clean food",
+      "A reactive design for mobile or smaller devices",
     ],
   },
 
   BasketballFreeThrow: {
     facts: [
-      { label: "My role", value: "[Your role]" },
-      { label: "Team", value: "[Solo or team size]" },
-      { label: "Timeline", value: "[Start to end]" },
-      { label: "Status", value: "[Completed or ongoing]" },
+      { label: "My role", value: "Team Lead" },
+      { label: "Team", value: "3 people" },
+      { label: "Timeline", value: "Aug 2024 to Feb 2025" },
+      { label: "Status", value: "Completed" },
     ],
     overview: [
       "Basketball Free Throw AI predicts how likely a free throw is to go in, based on the shooter's posture. It uses data from over 232 videos.",
@@ -195,9 +195,9 @@ export const caseStudies: Record<string, CaseStudy> = {
   redcardML: {
     facts: [
       { label: "My role", value: "Data analyst" },
-      { label: "Team", value: "[Solo or team size]" },
-      { label: "Timeline", value: "[Start to end]" },
-      { label: "Status", value: "[Completed or ongoing]" },
+      { label: "Team", value: "3 people" },
+      { label: "Timeline", value: "Feb 2024 to Jun 2024" },
+      { label: "Status", value: "Completed" },
     ],
     overview: [
       "This project looks at how a red card changes a football match, using machine learning to find the patterns.",
@@ -239,10 +239,10 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   "SHOMeHow-3D": {
     facts: [
-      { label: "My role", value: "[Your role]" },
-      { label: "Team", value: "[Solo or team size]" },
-      { label: "Timeline", value: "[Start to end]" },
-      { label: "Status", value: "[Completed or ongoing]" },
+      { label: "My role", value: "Developer" },
+      { label: "Team", value: "4 people" },
+      { label: "Timeline", value: "Aug 2025 to May 2026" },
+      { label: "Status", value: "Completed" },
     ],
     overview: [
       "SHOMeHow-3D is a VR / AR project that simulates a chemist's learning environment. It has 3D models, a presentation screen and a quiz area.",
@@ -282,12 +282,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
 
-  rouguelike: {
+  roguelike: {
     facts: [
-      { label: "My role", value: "[Your role]" },
-      { label: "Team", value: "[Solo or team size]" },
-      { label: "Timeline", value: "[Start to end]" },
-      { label: "Status", value: "[Completed or ongoing]" },
+      { label: "My role", value: "Team Lead" },
+      { label: "Team", value: "3 people" },
+      { label: "Timeline", value: "Aug 2025 to May 2026" },
+      { label: "Status", value: "Completed" },
     ],
     overview: [
       "This is a roguelike game made in Unity where reinforcement learning handles both the combat and the UI roguelike elements.",
@@ -333,10 +333,10 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   binusmon: {
     facts: [
-      { label: "My role", value: "[Your role]" },
-      { label: "Team", value: "[Solo or team size]" },
-      { label: "Timeline", value: "[Start to end]" },
-      { label: "Status", value: "[Completed or ongoing]" },
+      { label: "My role", value: "Developer" },
+      { label: "Team", value: "Solo" },
+      { label: "Timeline", value: "Feb 2023 to July 2023" },
+      { label: "Status", value: "Completed" },
     ],
     overview: [
       "Binusmon is a Pokémon-style game with an interesting concept, built in Java with JavaFX.",
